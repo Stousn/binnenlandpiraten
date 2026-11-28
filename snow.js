@@ -1,6 +1,6 @@
 // Test-Overrides: true = immer an, false = immer aus, null = automatisch nach Datum
 // Weihnachtsmütze am Logo (automatisch 1.12. bis 26.12.)
-const SANTA_HAT_FORCE = null;
+const SANTA_HAT_FORCE = true;
 
 // Schnee (automatisch 1.12. bis 31.01.)
 const SNOW_FORCE = true;
