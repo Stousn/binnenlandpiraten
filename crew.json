@@ -1,0 +1,36 @@
+{
+    "members": [
+        {
+            "id": "vanessa",
+            "name": "Vanessa",
+            "rank": "Admiral",
+            "handle": "@kroko615",
+            "instagram": "https://www.instagram.com/kroko615/",
+            "avatarL": "img/admiral_transparent4.png",
+            "avatarS": "img/admiral_transparent4.png",
+            "avatarAlt": "",
+            "bio": [],
+            "memberSince": null,
+            "active": true,
+            "order": 1,
+            "roles": ["author", "attendee"],
+            "favoriteBands": []
+        },
+        {
+            "id": "stefan",
+            "name": "Stefan",
+            "rank": "Captain",
+            "handle": "@Stousn",
+            "instagram": "https://www.instagram.com/stousn_concerts/",
+            "avatarL": "img/captain_transparent2.png",
+            "avatarS": "img/captain_transparent2.png",
+            "avatarAlt": "",
+            "bio": [],
+            "memberSince": null,
+            "active": true,
+            "order": 2,
+            "roles": ["author", "attendee"],
+            "favoriteBands": []
+        }
+    ]
+}

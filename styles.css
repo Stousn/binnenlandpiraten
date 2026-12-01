@@ -462,22 +462,8 @@ a:focus-visible {
     font-size: 1.5rem;
     color: #000;
     background: linear-gradient(135deg, var(--primary), var(--accent));
-}
-
-.avatar-vanessa {
-    background: url(img/admiral_transparent4.png) center / cover;
-    position: relative;
+    object-fit: cover;
     border: 1px solid var(--border);
-}
-
-.avatar-stefan {
-    background: url(img/captain_transparent2.png) center / cover;
-    position: relative;
-    border: 1px solid var(--border);
-}
-
-div.avatar-vanessa::before .avatar-stefan::before {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
 }
 
 .crew-info {
