@@ -8,13 +8,13 @@
             "instagram": "https://www.instagram.com/kroko615/",
             "avatarL": "img/admiral_transparent4.png",
             "avatarS": "img/admiral_transparent4.png",
-            "avatarAlt": "",
-            "bio": [],
-            "memberSince": null,
+            "avatarAlt": "Admiral Vanessa mit Piratenhut",
+            "bio": ["TBD"],
+            "memberSince": 2026,
             "active": true,
             "order": 1,
             "roles": ["author", "attendee"],
-            "favoriteBands": []
+            "favoriteBands": ["Ghost", "Dominum", "dArtagnan"]
         },
         {
             "id": "stefan",
@@ -24,13 +24,18 @@
             "instagram": "https://www.instagram.com/stousn_concerts/",
             "avatarL": "img/captain_transparent2.png",
             "avatarS": "img/captain_transparent2.png",
-            "avatarAlt": "",
-            "bio": [],
-            "memberSince": null,
+            "avatarAlt": "Captain Stefan mit Dreispitz",
+            "bio": [
+                "Aus der Stadt des Area 53, aus dem Bezirk von Napalm Records, aus dem Land ohne Meer: Leoben, Österreich",
+                "Fan von Live-Musik seit 2008 (Avril Lavigne am Hauptplatz in Leoben), inzwischen mit Erwachsenengeld um mir das auch regelmäßig leisten zu können.",
+                "Im Metal bin ich erst später gelandet, dort aber seit einigen Jahren zuhause. Die beste Entscheidung: Eine eigene Kutte zu gestalten, denn plötzlich  wird man wiederekannt und angesprochen.",
+                "Und die kleine Community der Metal-Fans die ich dabei bisher kennen lernen durfte, ist mir sehr ans Herz gewachsen."
+            ],
+            "memberSince": 2026,
             "active": true,
             "order": 2,
             "roles": ["author", "attendee"],
-            "favoriteBands": []
+            "favoriteBands": ["Ghost", "Dominum", "Feuerschwanz", "Visions Of Atlantis"]
         }
     ]
 }
