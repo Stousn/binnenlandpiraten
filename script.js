@@ -1,4 +1,235 @@
 /**
+ * Crew
+ * Lädt crew.json; rendert Crew-Sektion und Instagram-Kacheln.
+ * Stellt die Mitglieder über window.bpCrew.load() auch für Event-Details bereit.
+ */
+(function () {
+    'use strict';
+
+    let membersPromise = null;
+
+    const loadMembers = () => {
+        if (!membersPromise) {
+            membersPromise = fetch('crew.json')
+                .then((response) => {
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return response.json();
+                })
+                .then((data) => (Array.isArray(data.members) ? data.members.filter((member) => member && member.id) : []));
+        }
+        return membersPromise;
+    };
+
+    window.bpCrew = { load: loadMembers };
+
+    const crewContainer = document.getElementById('crew-container');
+    const instagramBlock = document.getElementById('instagram-block');
+    const instagramTiles = document.getElementById('insta-tiles');
+    const instagramTemplate = document.getElementById('insta-tile-template');
+
+    if (!crewContainer && !instagramTiles) {
+        return;
+    }
+
+    const el = (tag, className, text) => {
+        const node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+    };
+
+    const isHttpsUrl = (url) => typeof url === 'string' && /^https:\/\//.test(url);
+
+    const handleFromUrl = (url) => `@${url.replace(/\/+$/, '').split('/').pop()}`;
+
+    const crewUrl = (id) => `?crew=${encodeURIComponent(id)}`;
+    const getCrewParam = () => new URLSearchParams(window.location.search).get('crew');
+
+    const crewModal = document.getElementById('modal-crew');
+    const crewModalTitle = document.getElementById('modal-crew-title');
+    const crewModalBody = document.getElementById('modal-crew-body');
+
+    const buildProfile = (member) => {
+        const wrap = el('div', 'crew-profile');
+        if (member.avatarL) {
+            const avatar = el('img', 'crew-profile-avatar');
+            avatar.src = member.avatarL;
+            avatar.alt = member.avatarAlt || '';
+            wrap.appendChild(avatar);
+        }
+
+        const info = el('div', 'crew-profile-info');
+        if (member.rank) info.appendChild(el('p', 'crew-title', member.rank));
+        if (member.handle) {
+            const handle = el('p', 'crew-handle');
+            handle.appendChild(el('span', 'visually-hidden', 'Social-Media-Handle:'));
+            handle.appendChild(el('span', 'handle', member.handle));
+            info.appendChild(handle);
+        }
+        if (member.memberSince) info.appendChild(el('p', 'crew-since', `Dabei seit ${member.memberSince}`));
+        wrap.appendChild(info);
+        return wrap;
+    };
+
+    const buildTextList = (items) => [].concat(items || []).filter((text) => typeof text === 'string' && text.trim());
+
+    const showCrewProfile = (member, push) => {
+        if (!crewModal || !window.bpModal) return;
+
+        crewModal.dataset.crewId = member.id;
+        crewModalTitle.textContent = member.name || '';
+        crewModalBody.innerHTML = '';
+        crewModalBody.appendChild(buildProfile(member));
+
+        const bio = buildTextList(member.bio);
+        if (bio.length) {
+            const section = el('section', 'crew-bio');
+            section.appendChild(el('h3', null, 'Bio'));
+            bio.forEach((text) => section.appendChild(el('p', null, text)));
+            crewModalBody.appendChild(section);
+        }
+
+        const bands = buildTextList(member.favoriteBands);
+        if (bands.length) {
+            const section = el('section', 'crew-bands-section');
+            section.appendChild(el('h3', null, 'Lieblingsbands'));
+            const list = el('ul', 'crew-bands');
+            list.setAttribute('role', 'list');
+            bands.forEach((band) => list.appendChild(el('li', 'crew-band', band)));
+            section.appendChild(list);
+            crewModalBody.appendChild(section);
+        }
+
+        if (isHttpsUrl(member.instagram)) {
+            const link = el('a', 'event-details-link event-external-link', 'Auf Instagram ansehen');
+            link.href = member.instagram;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.appendChild(el('span', 'visually-hidden', ' (öffnet in neuem Tab)'));
+            const holder = el('div', 'crew-instagram');
+            holder.appendChild(link);
+            crewModalBody.appendChild(holder);
+        }
+
+        if (crewModal.hidden) window.bpModal.open(crewModal);
+        if (push) history.pushState({ bpCrew: member.id }, '', crewUrl(member.id));
+    };
+
+    const showCrewNotFound = () => {
+        if (!crewModal || !window.bpModal || !window.bpNotFound) return;
+        crewModal.dataset.crewId = '';
+        crewModalTitle.textContent = '404. Falscher Kurs, Landratte!';
+        crewModalBody.innerHTML = '';
+        crewModalBody.appendChild(window.bpNotFound.build(crewModal, 'Dieses Crewmitglied gibt es nicht. Vielleicht ist der Link verrutscht oder die Person ist über Bord gegangen.'));
+        if (crewModal.hidden) window.bpModal.open(crewModal);
+    };
+
+    // Öffnet bzw. schließt das Modal passend zur aktuellen URL
+    const syncCrewModal = () => {
+        if (!crewModal || !window.bpModal) return;
+        const id = getCrewParam();
+        if (!id) {
+            window.bpModal.close(crewModal);
+            return;
+        }
+        loadMembers()
+            .then((members) => {
+                if (getCrewParam() !== id) return;
+                const member = members.find((entry) => entry.id === id);
+                if (member) showCrewProfile(member, false);
+                else showCrewNotFound();
+            })
+            .catch(showCrewNotFound);
+    };
+
+    if (crewModal) {
+        crewModal.addEventListener('modal:close', () => {
+            if (!getCrewParam()) return;
+            if (history.state && history.state.bpCrew) {
+                history.back();
+            } else {
+                history.replaceState(null, '', window.location.pathname + window.location.hash);
+            }
+        });
+        window.addEventListener('popstate', syncCrewModal);
+    }
+
+    const buildCrewCard = (member) => {
+        const li = el('li', 'crew-card');
+        const link = el('a', 'crew-card-link');
+        link.href = crewUrl(member.id);
+        link.addEventListener('click', (event) => {
+            if (!crewModal || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            showCrewProfile(member, true);
+        });
+
+        const avatar = el('img', 'crew-avatar');
+        avatar.src = member.avatarL || '';
+        avatar.alt = '';
+        avatar.loading = 'lazy';
+        link.appendChild(avatar);
+
+        const info = el('div', 'crew-info');
+        info.appendChild(el('p', 'crew-name', member.name || ''));
+        info.appendChild(el('p', 'crew-title', member.rank || ''));
+        if (member.handle) {
+            const handle = el('p', 'crew-handle');
+            handle.appendChild(el('span', 'visually-hidden', 'Social-Media-Handle:'));
+            handle.appendChild(el('span', 'handle', member.handle));
+            info.appendChild(handle);
+        }
+        link.appendChild(info);
+        link.appendChild(el('span', 'visually-hidden', 'Profil ansehen'));
+        li.appendChild(link);
+        return li;
+    };
+
+    const renderCrew = (members) => {
+        crewContainer.innerHTML = '';
+        if (!members.length) {
+            crewContainer.appendChild(el('p', 'note', 'Keine Crew-Mitglieder vorhanden.'));
+            return;
+        }
+        const list = el('ul', 'crew');
+        list.setAttribute('role', 'list');
+        members.forEach((member) => list.appendChild(buildCrewCard(member)));
+        crewContainer.appendChild(list);
+    };
+
+    const buildInstagramTile = (member) => {
+        const node = instagramTemplate.content.firstElementChild.cloneNode(true);
+        const link = node.querySelector('.insta-tile');
+        link.href = member.instagram;
+        node.querySelector('.insta-tile-handle').textContent = handleFromUrl(member.instagram);
+        const name = [member.name, member.rank].filter(Boolean).join(' · ');
+        node.querySelector('.insta-tile-name').textContent = name;
+        return node;
+    };
+
+    const renderInstagram = (members) => {
+        const withInstagram = members.filter((member) => isHttpsUrl(member.instagram));
+        instagramTiles.innerHTML = '';
+        if (!withInstagram.length || !instagramTemplate) return;
+        withInstagram.forEach((member) => instagramTiles.appendChild(buildInstagramTile(member)));
+        instagramBlock.hidden = false;
+    };
+
+    loadMembers()
+        .then((members) => {
+            if (crewContainer) renderCrew(members);
+            renderInstagram(members);
+            if (getCrewParam()) syncCrewModal();
+        })
+        .catch(() => {
+            if (crewContainer) {
+                crewContainer.innerHTML = '';
+                crewContainer.appendChild(el('p', 'note', 'Crew konnte nicht geladen werden.'));
+            }
+        });
+})();
+
+/**
  * Binnenland-Piraten – Interaktion
  * - Mobiles Menü
  * - Barrierefreie Modals (Fokus-Falle, ESC, Backdrop)
@@ -369,10 +600,6 @@
     };
 
     // Standard-Besetzung, solange eine Detail-JSON kein eigenes `crew` festlegt
-    const CREW = {
-        vanessa: { name: 'Vanessa', avatar: 'avatar-vanessa' },
-        stefan: { name: 'Stefan', avatar: 'avatar-stefan' }
-    };
     const DEFAULT_CREW = ['vanessa', 'stefan'];
 
     const buildFact = (label, content) => {
@@ -382,17 +609,19 @@
         return fact;
     };
 
-    const buildCrew = (ids) => {
-        const members = ids.filter((id) => CREW[id]);
-        if (!members.length) return null;
+    const buildCrew = (ids, members) => {
+        const crewMembers = ids.map((id) => members.find((member) => member.id === id)).filter(Boolean);
+        if (!crewMembers.length) return null;
         const list = el('ul', 'event-crew');
         list.setAttribute('role', 'list');
-        members.forEach((id) => {
+        crewMembers.forEach((member) => {
             const li = el('li', 'event-crew-member');
-            const avatar = el('span', `crew-avatar crew-avatar-sm ${CREW[id].avatar}`);
-            avatar.setAttribute('aria-hidden', 'true');
+            const avatar = el('img', 'crew-avatar crew-avatar-sm');
+            avatar.src = member.avatarS || '';
+            avatar.alt = '';
+            avatar.loading = 'lazy';
             li.appendChild(avatar);
-            li.appendChild(el('span', null, CREW[id].name));
+            li.appendChild(el('span', null, member.name || ''));
             list.appendChild(li);
         });
         return list;
@@ -412,9 +641,9 @@
         return wrap;
     };
 
-    const renderFacts = (holder, detail) => {
+    const renderFacts = (holder, detail, members) => {
         holder.innerHTML = '';
-        const crew = buildCrew(Array.isArray(detail.crew) ? detail.crew : DEFAULT_CREW);
+        const crew = buildCrew(Array.isArray(detail.crew) ? detail.crew : DEFAULT_CREW, members);
         if (crew) holder.appendChild(buildFact('Dabei', crew));
         const rating = buildRating(detail.rating);
         if (rating) holder.appendChild(buildFact('Bewertung', rating));
@@ -455,7 +684,6 @@
         const factsHolder = el('div', 'event-facts');
         const reportHolder = el('div');
         const instagramHolder = el('div', 'event-instagram');
-        renderFacts(factsHolder, {});
         eventModalBody.appendChild(factsHolder);
         eventModalBody.appendChild(reportHolder);
 
@@ -470,14 +698,17 @@
         window.bpModal.open(eventModal);
         if (push) history.pushState({ bpEvent: event.id }, '', eventUrl(event.id));
 
-        fetch(`events/${encodeURIComponent(event.id)}.json`)
-            .then((response) => {
+        const membersPromise = window.bpCrew ? window.bpCrew.load().catch(() => []) : Promise.resolve([]);
+        Promise.all([
+            fetch(`events/${encodeURIComponent(event.id)}.json`).then((response) => {
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 return response.json();
-            })
-            .then((detail) => {
+            }),
+            membersPromise
+        ])
+            .then(([detail, members]) => {
                 if (eventModal.dataset.eventId !== event.id) return;
-                renderFacts(factsHolder, detail);
+                renderFacts(factsHolder, detail, members);
                 renderReport(reportHolder, detail.report);
                 renderInstagram(instagramHolder, detail.instagram);
                 photosHolder.innerHTML = '';
@@ -524,7 +755,9 @@
         'Na gut: Der wahre Schatz sind die Konzerte, die wir unterwegs erleben. Arr!'
     ];
 
-    const buildNotFound = () => {
+    const NOT_FOUND_LEAD = 'Dieses Logbuch-Blatt gibt es nicht. Vielleicht ist der Link verrutscht oder der Kraken hat die Karte gefressen.';
+
+    const buildNotFound = (modal = eventModal, lead = NOT_FOUND_LEAD) => {
         const wrap = el('div', 'notfound');
 
         const map = el('div', 'notfound-map');
@@ -535,7 +768,7 @@
         map.appendChild(dig);
         wrap.appendChild(map);
 
-        wrap.appendChild(el('p', 'notfound-lead', 'Dieses Logbuch-Blatt gibt es nicht. Vielleicht ist der Link verrutscht oder der Kraken hat die Karte gefressen.'));
+        wrap.appendChild(el('p', 'notfound-lead', lead));
 
         const digText = el('p', 'notfound-dig');
         digText.setAttribute('aria-live', 'polite');
@@ -550,11 +783,14 @@
 
         const back = el('button', 'btn btn-primary', 'Zurück zum Logbuch');
         back.type = 'button';
-        back.addEventListener('click', () => window.bpModal.close(eventModal));
+        back.addEventListener('click', () => window.bpModal.close(modal));
         wrap.appendChild(back);
 
         return wrap;
     };
+
+    // Auch für das Crew-Modal (ungültiger ?crew-Link)
+    window.bpNotFound = { build: buildNotFound };
 
     const showEventNotFound = () => {
         if (!eventModal || !window.bpModal) return;
