@@ -7,7 +7,7 @@
         "Gesehenes Lineup: Charlotte Wessels - The Obsession, Epica, Amaranthe"
     ],
     "photos": [
-        { "alt": "Amaranthe", "src": "events/img/20260318_001.jpg" },
-        { "alt": "Epica", "src": "events/img/20260318_002.jpg" }
+        { "alt": "Amaranthe", "src": "events/2026/img/20260318_001.jpg" },
+        { "alt": "Epica", "src": "events/2026/img/20260318_002.jpg" }
     ]
 }

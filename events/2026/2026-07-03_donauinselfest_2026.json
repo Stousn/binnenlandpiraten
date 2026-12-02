@@ -8,8 +8,8 @@
         "Gesehenes Lineup: Heroes & Heroine, Bloodsucking Zombies From Outer Space, Avatar, Coffeeshock Company, The Devastation, Black Sunzet, Venice Blue, Nanowar Of Steel, Airbourne, Zascha, Tailgunner, Mr. Hurley und die Pulveraffen und Feuerschwanz"
     ],
     "photos": [
-        { "alt": "Avatar", "src": "events/img/20260703_001.jpg" },
-        { "alt": "Feuerschwanz", "src": "events/img/20260703_002.jpg" },
-        { "alt": "Mr. Hurley und die Pulveraffen", "src": "events/img/20260703_003.jpg" }
+        { "alt": "Avatar", "src": "events/2026/img/20260703_001.jpg" },
+        { "alt": "Feuerschwanz", "src": "events/2026/img/20260703_002.jpg" },
+        { "alt": "Mr. Hurley und die Pulveraffen", "src": "events/2026/img/20260703_003.jpg" }
     ]
 }

@@ -487,7 +487,7 @@
         },
         {
             "datetime": "2026-11-25",
-             "id": "2026-11-25_eluveitie",
+            "id": "2026-11-25_eluveitie",
             "dateDisplay": "25.11.2026",
             "type": "concert",
             "title": "Eluveitie",
@@ -525,6 +525,61 @@
             "venue": "Gasometer, Wien",
             "support": ["Storm Seeker", "Doppelbock"],
             "desc": "Anlässlich ihres zehnjährigen Bestehens gehen dArtagnan auf die \"Helden & Hymnen\"-Jubiläumstour. Die Band entführt ihr Publikum in eine Welt voller mitreißender Folk-Rock-Hymnen, unterstützt von Storm Seeker und Doppelbock."
+        },
+        {
+            "datetime": "2027-03-02",
+            "dateDisplay": "02.03.2027",
+            "type": "concert",
+            "title": "Schandmaul",
+            "tour": "Sternensegler Tour 2027",
+            "venue": "Simm City, Wien",
+            "support": ["Gossenpoeten"],
+            "desc": "Die Sternensegler Tour 2027 bringt Schandmaul auch nach Wien. Support sind die Gossenpoeten."
+        },
+        {
+            "datetime": "2027-03-04",
+            "dateDisplay": "04.03.2027",
+            "type": "concert",
+            "title": "Dragony & Temperance",
+            "badge": "Co-Headliner",
+            "venue": "Explosiv, Graz"
+        },
+        {
+            "datetime": "2027-03-12",
+            "dateDisplay": "12.03.2027",
+            "type": "concert",
+            "title": "Mr. Hurley & Die Pulveraffen",
+            "venue": "Simm City, Wien"
+        },
+        {
+            "datetime": "2027-04-29",
+            "dateDisplay": "29.04.2027",
+            "type": "concert",
+            "title": "Dragonforce",
+            "support": ["Visions Of Atlantis"],
+            "venue": "Gasometer, Wien"
+        },
+        {
+            "datetime": "2027-04-30",
+            "dateDisplay": "30.04.2027",
+            "type": "concert",
+            "title": "Sabaton",
+            "support": ["The Legendary Orchestra"],
+            "venue": "Stadthalle, Graz"
+        },
+        {
+            "datetime": "2027-09-30",
+            "dateDisplay": "30.09.2027",
+            "type": "concert",
+            "title": "Storm Seeker",
+            "venue": "Viper Room, Wien"
+        },
+        {
+            "datetime": "2027-11-13",
+            "dateDisplay": "13.11.2027",
+            "type": "concert",
+            "title": "Powerwolf",
+            "venue": "Stadthalle, Wien"
         }
     ]
 }

@@ -9,10 +9,10 @@
         "Gesehenes Lineup: Wolfheart, Pain, Eluveitie"
     ],
     "photos": [
-        { "alt": "Eluveite", "src": "events/img/20261125_001.jpg" },
-        { "alt": "Wolfheart", "src": "events/img/20261125_002.jpg" },
-        { "alt": "Pain", "src": "events/img/20261125_003.jpg" },
-        { "alt": "Eluveite", "src": "events/img/20261125_004.jpg" },
-        { "alt": "Eluveite", "src": "events/img/20261125_005.jpg" }
+        { "alt": "Eluveite", "src": "events/2026/img/20261125_001.jpg" },
+        { "alt": "Wolfheart", "src": "events/2026/img/20261125_002.jpg" },
+        { "alt": "Pain", "src": "events/2026/img/20261125_003.jpg" },
+        { "alt": "Eluveite", "src": "events/2026/img/20261125_004.jpg" },
+        { "alt": "Eluveite", "src": "events/2026/img/20261125_005.jpg" }
     ]
 }

@@ -9,8 +9,8 @@
         "Gesehenes Lineup: Storm Seeker, Subway To Sally"
     ],
     "photos": [
-        { "alt": "Subway To Sally", "src": "events/img/20261002_001.jpg" },
-        { "alt": "Subway To Sally, Eric Fish beim Crowdsurfen", "src": "events/img/20261002_002.jpg" },
-        { "alt": "Storm Seeker", "src": "events/img/20261002_003.jpg" }
+        { "alt": "Subway To Sally", "src": "events/2026/img/20261002_001.jpg" },
+        { "alt": "Subway To Sally, Eric Fish beim Crowdsurfen", "src": "events/2026/img/20261002_002.jpg" },
+        { "alt": "Storm Seeker", "src": "events/2026/img/20261002_003.jpg" }
     ]
 }

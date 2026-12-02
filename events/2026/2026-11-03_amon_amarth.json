@@ -10,10 +10,10 @@
         "Gesehenes Lineup: Soilwork, Orbit Culture, Amon Amarth"
     ],
     "photos": [
-        { "alt": "Amon Amarth", "src": "events/img/20261103_001.jpg" },
-        { "alt": "Soilwork", "src": "events/img/20261103_002.jpg" },
-        { "alt": "Orbit Culture", "src": "events/img/20261103_003.jpg" },
-        { "alt": "Amon Amarth", "src": "events/img/20261103_004.jpg" },
-        { "alt": "Amon Amarth: Johan Hegg mit Mjölnir", "src": "events/img/20261103_005.jpg" }
+        { "alt": "Amon Amarth", "src": "events/2026/img/20261103_001.jpg" },
+        { "alt": "Soilwork", "src": "events/2026/img/20261103_002.jpg" },
+        { "alt": "Orbit Culture", "src": "events/2026/img/20261103_003.jpg" },
+        { "alt": "Amon Amarth", "src": "events/2026/img/20261103_004.jpg" },
+        { "alt": "Amon Amarth: Johan Hegg mit Mjölnir", "src": "events/2026/img/20261103_005.jpg" }
     ]
 }

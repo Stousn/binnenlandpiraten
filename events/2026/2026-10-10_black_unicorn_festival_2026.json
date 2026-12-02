@@ -9,7 +9,7 @@
         "Gesehenes Lineup: Teilweise: Shores Of Lunacy; Komplett: Dragony, Temperance, Fearancy und Ghidrah"
     ],
     "photos": [
-        { "alt": "Dragony", "src": "events/img/20261010_001.jpg" },
-        { "alt": "Temperance", "src": "events/img/20261010_002.jpg" }
+        { "alt": "Dragony", "src": "events/2026/img/20261010_001.jpg" },
+        { "alt": "Temperance", "src": "events/2026/img/20261010_002.jpg" }
     ]
 }
