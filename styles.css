@@ -321,7 +321,8 @@ a:focus-visible {
    ========================================================================== */
 .section {
     padding: 5rem 0;
-    scroll-margin-top: var(--header-height);
+    /* Ziel ist die Überschrift: den oberen Abschnitts-Abstand beim Anspringen überspringen */
+    scroll-margin-top: -5rem;
 }
 
 .section-alt {
@@ -1458,6 +1459,22 @@ a:focus-visible {
     border-radius: 999px;
     background: var(--bg-elev);
     font-weight: 600;
+    color: inherit;
+    text-decoration: none;
+    transition:
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.event-crew-member:hover,
+.event-crew-member:focus-visible {
+    border-color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.event-crew-member:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
 }
 
 .crew-avatar-sm {
@@ -1484,6 +1501,32 @@ a:focus-visible {
 
 .event-report p {
     color: var(--text);
+}
+
+.event-report .event-author {
+    margin-top: 0.75rem;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    font-style: italic;
+}
+
+.event-author-link {
+    color: var(--primary);
+    font-style: italic;
+    font-weight: inherit;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.2em;
+}
+
+.event-author-link:hover {
+    text-decoration-thickness: 2px;
+}
+
+.event-author-link:focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 2px;
+    border-radius: 2px;
 }
 
 #modal-event-body > .event-instagram {
