@@ -735,7 +735,7 @@
 
         const membersPromise = window.bpCrew ? window.bpCrew.load().catch(() => []) : Promise.resolve([]);
         Promise.all([
-            fetch(`events/${encodeURIComponent(event.id)}.json`).then((response) => {
+            fetch(`events/${event.datetime.slice(0, 4)}/${encodeURIComponent(event.id)}.json`).then((response) => {
                 if (!response.ok) throw new Error(`HTTP ${response.status}`);
                 return response.json();
             }),
@@ -1237,7 +1237,7 @@
 
                 return Promise.all(
                     events.map((event) =>
-                        fetch(`events/${encodeURIComponent(event.id)}.json`)
+                        fetch(`events/${event.datetime.slice(0, 4)}/${encodeURIComponent(event.id)}.json`)
                             .then((response) => (response.ok ? response.json() : null))
                             .catch(() => null)
                             .then((detail) =>

@@ -12,8 +12,8 @@
         "Gesehenes Lineup: Jolly Jackers, Fiddler's Green"
     ],
     "photos": [
-        { "alt": "Jolly Jackers", "src": "events/img/20261030_001.jpg" },
-        { "alt": "Fiddler's Green", "src": "events/img/20261030_002.jpg" },
-        { "alt": "Fiddler's Green", "src": "events/img/20261030_003.jpg" }
+        { "alt": "Jolly Jackers", "src": "events/2026/img/20261030_001.jpg" },
+        { "alt": "Fiddler's Green", "src": "events/2026/img/20261030_002.jpg" },
+        { "alt": "Fiddler's Green", "src": "events/2026/img/20261030_003.jpg" }
     ]
 }

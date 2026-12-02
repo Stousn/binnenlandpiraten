@@ -10,8 +10,8 @@
         "Gesehenes Lineup: Clipse, Phantogram und Linkin Park"
     ],
     "photos": [
-        { "alt": "Linkin Park", "src": "events/img/20260609_001.jpg" },
-        { "alt": "Linkin Park", "src": "events/img/20260609_002.jpg" },
-        { "alt": "Stadion mit Lasershow", "src": "events/img/20260609_003.jpg" }
+        { "alt": "Linkin Park", "src": "events/2026/img/20260609_001.jpg" },
+        { "alt": "Linkin Park", "src": "events/2026/img/20260609_002.jpg" },
+        { "alt": "Stadion mit Lasershow", "src": "events/2026/img/20260609_003.jpg" }
     ]
 }

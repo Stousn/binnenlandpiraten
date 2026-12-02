@@ -14,10 +14,10 @@
         "Gesehenes Lineup: Frozen Crown, Sonata Arctica, Beast In Black"
     ],
     "photos": [
-        { "alt": "Frozen Crown", "src": "events/img/20261031_001.jpg" },
-        { "alt": "Sonata Arctica", "src": "events/img/20261031_002.jpg" },
-        { "alt": "Beast In Black", "src": "events/img/20261031_003.jpg" },
-        { "alt": "Beast In Black", "src": "events/img/20261031_004.jpg" },
-        { "alt": "Beast In Black", "src": "events/img/20261031_005.jpg" }
+        { "alt": "Frozen Crown", "src": "events/2026/img/20261031_001.jpg" },
+        { "alt": "Sonata Arctica", "src": "events/2026/img/20261031_002.jpg" },
+        { "alt": "Beast In Black", "src": "events/2026/img/20261031_003.jpg" },
+        { "alt": "Beast In Black", "src": "events/2026/img/20261031_004.jpg" },
+        { "alt": "Beast In Black", "src": "events/2026/img/20261031_005.jpg" }
     ]
 }

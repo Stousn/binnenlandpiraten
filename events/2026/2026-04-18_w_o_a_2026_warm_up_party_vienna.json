@@ -11,8 +11,8 @@
         "Gesehenes Lineup: Chaos Inside, Bloody Holly And The Ricketz, Nanowar Of Steel"
     ],
     "photos": [
-        { "alt": "Nanowar Of Steel", "src": "events/img/20260414_001.jpg" },
-        { "alt": "Bloody Holly And The Ricketz", "src": "events/img/20260414_002.jpg" },
-        { "alt": "Chaos Inside", "src": "events/img/20260414_003.jpg" }
+        { "alt": "Nanowar Of Steel", "src": "events/2026/img/20260414_001.jpg" },
+        { "alt": "Bloody Holly And The Ricketz", "src": "events/2026/img/20260414_002.jpg" },
+        { "alt": "Chaos Inside", "src": "events/2026/img/20260414_003.jpg" }
     ]
 }

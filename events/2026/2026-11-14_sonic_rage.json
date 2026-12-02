@@ -10,10 +10,10 @@
         "Gesehenes Lineup: Back To Paradise, Glitter Pilots, Psych/Eysenpack"
     ],
     "photos": [
-        { "alt": "Natalie von Eysenpack", "src": "events/img/20261114_001.jpg" },
-        { "alt": "Back To Paradise", "src": "events/img/20261114_002.jpg" },
-        { "alt": "Glitter Pilots", "src": "events/img/20261114_003.jpg" },
-        { "alt": "Das Ende von Psych wird eingeläutet", "src": "events/img/20261114_004.jpg" },
-        { "alt": "Aus Psych wird Eysenpack", "src": "events/img/20261114_005.jpg" }
+        { "alt": "Natalie von Eysenpack", "src": "events/2026/img/20261114_001.jpg" },
+        { "alt": "Back To Paradise", "src": "events/2026/img/20261114_002.jpg" },
+        { "alt": "Glitter Pilots", "src": "events/2026/img/20261114_003.jpg" },
+        { "alt": "Das Ende von Psych wird eingeläutet", "src": "events/2026/img/20261114_004.jpg" },
+        { "alt": "Aus Psych wird Eysenpack", "src": "events/2026/img/20261114_005.jpg" }
     ]
 }

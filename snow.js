@@ -1,9 +1,9 @@
 // Test-Overrides: true = immer an, false = immer aus, null = automatisch nach Datum
 // Weihnachtsmütze am Logo (automatisch 1.12. bis 26.12.)
-const SANTA_HAT_FORCE = true;
+const SANTA_HAT_FORCE = null;
 
 // Schnee (automatisch 1.12. bis 31.01.)
-const SNOW_FORCE = true;
+const SNOW_FORCE = null;
 
 (function () {
     'use strict';
@@ -131,7 +131,6 @@ const SNOW_FORCE = true;
             '<path d="M5.5 4 C 5.5 1.5, 8 1, 16 0.8 C 24 1, 26.5 1.5, 26.5 4 C 26.5 6.2, 24 6.6, 16 6.4 C 8 6.6, 5.5 6.2, 5.5 4 Z" fill="#fff" stroke="#e5e5e5" stroke-width="0.3"/>' +
             '<circle cx="26.5" cy="-2" r="2.6" fill="#fff" stroke="#e5e5e5" stroke-width="0.3"/>';
         svg.appendChild(g);
-       
     }
 
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', addHat);

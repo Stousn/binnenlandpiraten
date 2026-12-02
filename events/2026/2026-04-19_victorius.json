@@ -11,8 +11,8 @@
         "Gesehenes Lineup: Aeon Gods, Terra Atlantica, Victorius"
     ],
     "photos": [
-        { "alt": "Victorius", "src": "events/img/20260419_001.jpg" },
-        { "alt": "Terra Atlantica", "src": "events/img/20260419_002.jpg" },
-        { "alt": "Eon Gods", "src": "events/img/20260419_003.jpg" }
+        { "alt": "Victorius", "src": "events/2026/img/20260419_001.jpg" },
+        { "alt": "Terra Atlantica", "src": "events/2026/img/20260419_002.jpg" },
+        { "alt": "Eon Gods", "src": "events/2026/img/20260419_003.jpg" }
     ]
 }
