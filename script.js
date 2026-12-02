@@ -154,6 +154,17 @@
         window.addEventListener('popstate', syncCrewModal);
     }
 
+    // Wechselt aus einem anderen offenen Modal (z. B. Event-Details) ins Crew-Profil;
+    // "Zurück" führt wieder zum vorherigen Modal.
+    window.bpCrew.open = (member) => {
+        if (!crewModal || !window.bpModal) return;
+        history.pushState({ bpCrew: member.id }, '', crewUrl(member.id));
+        document.querySelectorAll('.modal:not([hidden])').forEach((modal) => {
+            if (modal !== crewModal) window.bpModal.close(modal);
+        });
+        showCrewProfile(member, false);
+    };
+
     const buildCrewCard = (member) => {
         const li = el('li', 'crew-card');
         const link = el('a', 'crew-card-link');
@@ -601,6 +612,8 @@
 
     // Standard-Besetzung, solange eine Detail-JSON kein eigenes `crew` festlegt
     const DEFAULT_CREW = ['vanessa', 'stefan'];
+    // Standard-Autor, solange eine Detail-JSON kein eigenes `author` festlegt
+    const DEFAULT_AUTHOR = 'stefan';
 
     const buildFact = (label, content) => {
         const fact = el('div', 'event-fact');
@@ -609,19 +622,34 @@
         return fact;
     };
 
+    // Link zum Crew-Modal; normaler Klick öffnet es, sonst gilt der Direktlink
+    const buildCrewLink = (member, className) => {
+        const link = el('a', className);
+        link.href = `?crew=${encodeURIComponent(member.id)}`;
+        link.addEventListener('click', (e) => {
+            if (!window.bpCrew || !window.bpCrew.open || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+            e.preventDefault();
+            window.bpCrew.open(member);
+        });
+        return link;
+    };
+
     const buildCrew = (ids, members) => {
         const crewMembers = ids.map((id) => members.find((member) => member.id === id)).filter(Boolean);
         if (!crewMembers.length) return null;
         const list = el('ul', 'event-crew');
         list.setAttribute('role', 'list');
         crewMembers.forEach((member) => {
-            const li = el('li', 'event-crew-member');
+            const li = el('li');
+            const link = buildCrewLink(member, 'event-crew-member');
             const avatar = el('img', 'crew-avatar crew-avatar-sm');
             avatar.src = member.avatarS || '';
             avatar.alt = '';
             avatar.loading = 'lazy';
-            li.appendChild(avatar);
-            li.appendChild(el('span', null, member.name || ''));
+            link.appendChild(avatar);
+            link.appendChild(el('span', null, member.name || ''));
+            link.appendChild(el('span', 'visually-hidden', 'Profil ansehen'));
+            li.appendChild(link);
             list.appendChild(li);
         });
         return list;
@@ -650,13 +678,20 @@
     };
 
     // `report` darf ein String oder eine Liste von Absätzen sein
-    const renderReport = (holder, report) => {
+    const renderReport = (holder, report, author) => {
         holder.innerHTML = '';
         const paragraphs = [].concat(report || []).filter((text) => typeof text === 'string' && text.trim());
         if (!paragraphs.length) return;
         const section = el('section', 'event-report');
         section.appendChild(el('h3', null, 'Bericht'));
         paragraphs.forEach((text) => section.appendChild(el('p', null, text)));
+        if (author) {
+            const byline = el('p', 'event-author', 'Bericht von ');
+            const link = buildCrewLink(author, 'event-author-link');
+            link.textContent = [author.rank, author.name].filter(Boolean).join(' ');
+            byline.appendChild(link);
+            section.appendChild(byline);
+        }
         holder.appendChild(section);
     };
 
@@ -709,7 +744,8 @@
             .then(([detail, members]) => {
                 if (eventModal.dataset.eventId !== event.id) return;
                 renderFacts(factsHolder, detail, members);
-                renderReport(reportHolder, detail.report);
+                const authorId = typeof detail.author === 'string' && detail.author ? detail.author : DEFAULT_AUTHOR;
+                renderReport(reportHolder, detail.report, members.find((member) => member.id === authorId));
                 renderInstagram(instagramHolder, detail.instagram);
                 photosHolder.innerHTML = '';
                 const photos = Array.isArray(detail.photos) ? detail.photos : [];
