@@ -1,6 +1,6 @@
 {
     "rating": 5,
-    "crew": ["vanessa", "stefan"],
+    "crew": ["vanessa", "stefan", "gingerlord"],
     "report": [
         "Power Metal Nacht tief unter Wien im Viper Room.",
         "Aeon Gods liefern als Messengers of the Gods im Babylonisch-Egyptischen Stil Cinematischen Symphonic Power Metal.",
@@ -13,6 +13,6 @@
     "photos": [
         { "alt": "Victorius", "src": "events/2026/img/20260419_001.jpg" },
         { "alt": "Terra Atlantica", "src": "events/2026/img/20260419_002.jpg" },
-        { "alt": "Eon Gods", "src": "events/2026/img/20260419_003.jpg" }
+        { "alt": "Aeon Gods", "src": "events/2026/img/20260419_003.jpg" }
     ]
 }

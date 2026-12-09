@@ -9,7 +9,9 @@
             "avatarL": "img/admiral_transparent4.png",
             "avatarS": "img/admiral_transparent4.png",
             "avatarAlt": "Admiral Vanessa mit Piratenhut",
-            "bio": ["Bei vielen Konzerten habe ich immer wieder eine Erkenntnis: Ich bin wohl schon länger Metalhead, länger als es mir bewusst ist. Begonnen hat alles mit finnischen Rock von The Rasmus und HIM, der sich in der Jugend mit Folk von Subway To Sally vermischt hat und dann irgendwann in Metal übergegangen ist. Mittlerweile fühle ich mich im Power Metal samt der Community sehr zuhause, liebe aber auch meine sehr regelmäßigen Ausreißer in den Folk Rock und meine Jugendzeit."],
+            "bio": [
+                "Bei vielen Konzerten habe ich immer wieder eine Erkenntnis: Ich bin wohl schon länger Metalhead, länger als es mir bewusst ist. Begonnen hat alles mit finnischen Rock von The Rasmus und HIM, der sich in der Jugend mit Folk von Subway To Sally vermischt hat und dann irgendwann in Metal übergegangen ist. Mittlerweile fühle ich mich im Power Metal samt der Community sehr zuhause, liebe aber auch meine sehr regelmäßigen Ausreißer in den Folk Rock und meine Jugendzeit."
+            ],
             "memberSince": 2026,
             "active": true,
             "order": 1,
@@ -36,6 +38,24 @@
             "order": 2,
             "roles": ["author", "attendee"],
             "favoriteBands": ["Ghost", "Dominum", "Feuerschwanz", "Visions Of Atlantis", "Mr. Hurley und die Pulveraffen"]
+        },
+        {
+            "id": "gingerlord",
+            "name": "Jan",
+            "rank": "Stowaway",
+            "handle": "@Gingerlord",
+            "instagram": "https://www.instagram.com/derechtegingerlord/",
+            "avatarL": "img/gingerlord.jpeg",
+            "avatarS": "img/gingerlord.jpeg",
+            "avatarAlt": "Gingerlord gut behutet",
+            "bio": [
+                "Begonnen hat meine Reise zum Metal mir Deep Purple, Bon Jovi und Kiss. Und geendet hat sie... noch nicht. Aber irgendwie bin ich auf dieser Reise von Hard Rock aus in der Welt von Power- und Folk Metal versunken, und hab die Lust zum weiterziehen gründlich verloren. Und da man Erwachsenengeld hervorragend für Konzertkarten ausgeben kann, seh ich darin nicht wirklich ein Problem."
+            ],
+            "memberSince": 2026,
+            "active": true,
+            "order": 3,
+            "roles": ["author", "attendee"],
+            "favoriteBands": ["Dragony", "Storm Seeker", "Dominum", "The New Roses", "Avantasia"]
         }
     ]
 }
