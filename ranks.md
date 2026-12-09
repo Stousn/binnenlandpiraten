@@ -31,26 +31,32 @@
 
 - Bootsmann
 - Supervisor of all duties on ship
-- Max 4 for us
+- Max 4 für uns
 - Ab 6 Artikeln
 
 ## Gunner / Carpenter / Surgeon / Cook
 
 - Advanced Roles
-- Max 1 per Role for us
-- 4 Artikel geschrieben (Auswahl der Rolle)
+- Max 1 per Role für uns
+- 4 Artikel geschrieben (Auswahl der Rolle bzw. Zuweisung)
 
-## Able Seaman
+## Able Seaman / Able Seawoman
 
 - Vollmartrose
 - 3 Artikel geschrieben
 
-## Ordinary Seaman
+## Ordinary Seaman / Ordinary Seawoman
 
 - Leichtmartrose
 - 2 Artikel geschrieben
 
-## Cabin Boy
+## Cabin Boy / Cabin Girl
 
 - Pulveraffe, Kabinenjunge
 - 1 Artikel geschrieben
+
+## Stowaway
+
+- Blinder Passagier
+- 0 Artikel geschrieben, aber bei Konzerten dabei und besitzt ein Profil
+- Default für alle neuen Profile
