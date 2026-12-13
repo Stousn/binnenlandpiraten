@@ -510,6 +510,7 @@
         {
             "datetime": "2026-12-04",
             "dateDisplay": "04.12.2026",
+            "id": "2026-12-04_accept",
             "type": "concert",
             "title": "Accept",
             "tour": "50th Anniversary Tour 1976–2026",
