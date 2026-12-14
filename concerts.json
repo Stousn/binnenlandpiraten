@@ -529,6 +529,17 @@
             "desc": "Anlässlich ihres zehnjährigen Bestehens gehen dArtagnan auf die \"Helden & Hymnen\"-Jubiläumstour. Die Band entführt ihr Publikum in eine Welt voller mitreißender Folk-Rock-Hymnen, unterstützt von Storm Seeker und Doppelbock."
         },
         {
+            "datetime": "2026-12-09",
+            "dateDisplay": "09.12.2026",
+            "id": "2026-12-09_tyr",
+            "type": "concert",
+            "title": "Týr",
+            "tour": "Valhalla Calling Europe",
+            "venue": "Viper Room, Wien",
+            "support": ["Twilight Force", "Dragonland", "Vanaheim"],
+            "desc": "Die färöischen Metal-Legenden Týr werden im November und Dezember mit ihrer \"Valhalla Calling Europe Tour\" Europa musikalisch erobern! Mit dabei sind Twilight Force, Dragonland und Vanaheim."
+        },
+        {
             "datetime": "2027-03-02",
             "dateDisplay": "02.03.2027",
             "type": "concert",
