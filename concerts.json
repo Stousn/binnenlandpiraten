@@ -541,22 +541,31 @@
             "desc": "Die färöischen Metal-Legenden Týr werden im November und Dezember mit ihrer \"Valhalla Calling Europe Tour\" Europa musikalisch erobern! Mit dabei sind Twilight Force, Dragonland und Vanaheim."
         },
         {
-            "datetime": "2027-03-02",
-            "dateDisplay": "02.03.2027",
-            "type": "concert",
-            "title": "Schandmaul",
-            "tour": "Sternensegler Tour 2027",
-            "venue": "Simm City, Wien",
-            "support": ["Gossenpoeten"],
-            "desc": "Die Sternensegler Tour 2027 bringt Schandmaul auch nach Wien. Support sind die Gossenpoeten."
+            "datetime": "2026-12-19",
+            "dateDisplay": "19.12.2026",
+            "type": "festival",
+            "title": "Metfest 2026",
+            "badge": "Festival",
+            "venue": "Grugahalle, Essen, DE",
+            "lineup": ["Feuerschwanz", "Brothers Of Metal", "Melissa Bonny"]
         },
         {
-            "datetime": "2027-03-04",
-            "dateDisplay": "04.03.2027",
+            "datetime": "2027-02-06",
+            "dateDisplay": "06.02.2027",
             "type": "concert",
-            "title": "Dragony & Temperance",
-            "badge": "Co-Headliner",
-            "venue": "Explosiv, Graz"
+            "title": "The Rasmus",
+            "tour": "Weirdo Tour",
+            "venue": "ppc, Graz",
+            "desc": "Back to the roots. Mit der zweiten Runde der Weirdo Tour kommt die Finnische Rockband wieder nach Österreich: Graz, Linz und Dornbirn."
+        },
+         {
+            "datetime": "2027-02-26",
+            "dateDisplay": "26.02.2027",
+            "type": "concert",
+            "title": "Serenity",
+            "tour": "Melancholia Tour - 20th Anniversary Tour feat. Clémentine Delauney",
+            "venue": "Szene, Wien",
+            "desc": "Zum 20-jährigen Jubiläum gehen Serenity auf die Melancholia Tour und nehmen dafür die ehemalige Serenity-Sängerin Clémentine Delauney gleich mit. Die Supports sind Secret Sphere und Secret Rule."
         },
         {
             "datetime": "2027-03-12",
@@ -564,6 +573,24 @@
             "type": "concert",
             "title": "Mr. Hurley & Die Pulveraffen",
             "venue": "Simm City, Wien"
+        },
+             {
+            "datetime": "2027-04-02",
+            "dateDisplay": "02.04.2027",
+            "type": "concert",
+            "title": "Schandmaul",
+            "tour": "Sternensegler Tour 2027",
+            "venue": "Simm City, Wien",
+            "support": ["Gossenpoeten"],
+            "desc": "Die Sternensegler Tour 2027 bringt Schandmaul auch nach Wien. Support sind die Gossenpoeten."
+        },
+                {
+            "datetime": "2027-04-04",
+            "dateDisplay": "04.04.2027",
+            "type": "concert",
+            "title": "Dragony & Temperance",
+            "badge": "Co-Headliner",
+            "venue": "Explosiv, Graz"
         },
         {
             "datetime": "2027-04-29",
