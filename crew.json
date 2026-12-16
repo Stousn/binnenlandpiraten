@@ -7,7 +7,7 @@
             "handle": "@kroko615",
             "instagram": "https://www.instagram.com/kroko615/",
             "avatarL": "img/admiral_transparent4.png",
-            "avatarS": "img/admiral_transparent4.png",
+            "avatarS": "img/admiral_transparent_kl.png",
             "avatarAlt": "Admiral Vanessa mit Piratenhut",
             "bio": [
                 "Bei vielen Konzerten habe ich immer wieder eine Erkenntnis: Ich bin wohl schon länger Metalhead, länger als es mir bewusst ist. Begonnen hat alles mit finnischen Rock von The Rasmus und HIM, der sich in der Jugend mit Folk von Subway To Sally vermischt hat und dann irgendwann in Metal übergegangen ist. Mittlerweile fühle ich mich im Power Metal samt der Community sehr zuhause, liebe aber auch meine sehr regelmäßigen Ausreißer in den Folk Rock und meine Jugendzeit."
@@ -25,7 +25,7 @@
             "handle": "@Stousn",
             "instagram": "https://www.instagram.com/stousn_concerts/",
             "avatarL": "img/captain_transparent2.png",
-            "avatarS": "img/captain_transparent2.png",
+            "avatarS": "img/captain_transparent_kl.png",
             "avatarAlt": "Captain Stefan mit Dreispitz",
             "bio": [
                 "Aus der Stadt des Area 53, aus dem Bezirk von Napalm Records, aus dem Land ohne Meer: Leoben, Österreich",
@@ -45,8 +45,8 @@
             "rank": "Cabin Boy",
             "handle": "@Gingerlord",
             "instagram": "https://www.instagram.com/derechtegingerlord/",
-            "avatarL": "img/gingerlord.jpeg",
-            "avatarS": "img/gingerlord.jpeg",
+            "avatarL": "img/gingerlord_transparent.png",
+            "avatarS": "img/gingerlord_transparent_kl.png",
             "avatarAlt": "Gingerlord gut behutet",
             "bio": [
                 "Begonnen hat meine Reise zum Metal mit Deep Purple, Bon Jovi und Kiss. Und geendet hat sie... noch nicht. Aber irgendwie bin ich auf dieser Reise von Hard Rock aus in der Welt von Power- und Folk Metal versunken, und hab die Lust zum weiterziehen gründlich verloren. Und da man Erwachsenengeld hervorragend für Konzertkarten ausgeben kann, seh ich darin nicht wirklich ein Problem."
@@ -56,6 +56,26 @@
             "order": 3,
             "roles": ["author", "attendee"],
             "favoriteBands": ["Dragony", "Storm Seeker", "Dominum", "The New Roses", "Avantasia"]
+        },
+        {
+            "id": "stefodo",
+            "name": "Stefan",
+            "rank": "Stowaway",
+            "handle": "@Stefodo",
+            "instagram": "https://www.instagram.com/the_ghost_of_stefodo",
+            "avatarL": "img/stefodo_transparent.png",
+            "avatarS": "img/stefodo_transparent_kl.png",
+            "avatarAlt": "Stefodo gut behutet",
+            "bio": [
+                "Als ich damals mit 16 das erste mal die Arena betrat, wurd mir klar, dass das für immer mein inoffizieller zweiter Wohnsitz bleibt - mittlerweile wurd der aber auf gefühlt alle Konzertlocations in Wien, Graz und dem nicht ganz karibischen Oberwart erweitert.",
+                "Von Screamo über Rock, zu Power- und Folkmetal und dem gelegentlichen Kpop ist bei mir alles auf den Lautsprechern.",
+                "Mein Sofa hab ich hierbei zwar meistens ganz vorne an meiner geliebten Barricade geparkt, jedoch machts mir in den hinteren Reien, gemeinsam auch immer mehr Spaß"
+            ],
+            "memberSince": 2026,
+            "active": true,
+            "order": 4,
+            "roles": ["author", "attendee"],
+            "favoriteBands": ["Gloryhammer", "Royal Republic", "Pierce The Veil", "Storm Seeker", "Wind Rose"]
         }
     ]
 }
