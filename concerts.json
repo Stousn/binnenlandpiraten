@@ -541,6 +541,17 @@
             "desc": "Die färöischen Metal-Legenden Týr werden im November und Dezember mit ihrer \"Valhalla Calling Europe Tour\" Europa musikalisch erobern! Mit dabei sind Twilight Force, Dragonland und Vanaheim."
         },
         {
+            "datetime": "2026-12-11",
+            "dateDisplay": "11.12.2026",
+            "id": "2026-12-11_hard_n_heavy_night",
+            "type": "festival",
+            "title": "Hard'n'Heavy Night in League with Santa",
+            "badge": "Festival",
+            "venue": "Escape, Wien",
+            "lineup": ["Grim Justice", "Diamond Falcon", "Küenring"]
+        },
+        
+        {
             "datetime": "2026-12-19",
             "dateDisplay": "19.12.2026",
             "type": "festival",
