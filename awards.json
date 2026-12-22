@@ -29,7 +29,7 @@
                 }, {
 
                     "id": 2,
-                    "name": "In Extremo (Accoustic)"
+                    "name": "In Extremo (Acoustic)"
                 }
             ],
             "winner": 2
@@ -73,27 +73,6 @@
             "winner": 0
         },
         {
-            "name": "Beste Show",
-            "nominees": [
-                {
-                    "id": 0,
-                    "name": "Avatar"
-                }, {
-                    "id": 1,
-                    "name": "Feuerschwanz"
-                }, {
-
-                    "id": 2,
-                    "name": "PAIN"
-                }, {
-
-                    "id": 3,
-                    "name": "Mr. Hurley und die Pulveraffen"
-                }
-            ],
-            "winner": 0
-        },
-        {
             "name": "Bestes Bühnenbild",
             "nominees": [
                 {
@@ -105,7 +84,7 @@
                 }, {
 
                     "id": 2,
-                    "name": "In Extremo (Accoustic)"
+                    "name": "In Extremo (Acoustic)"
                 }, {
 
                     "id": 3,
@@ -119,7 +98,7 @@
             "nominees": [
                 {
                     "id": 0,
-                    "name": "Best In Black"
+                    "name": "Beast In Black"
                 }, {
                     "id": 1,
                     "name": "Dominum"
@@ -223,39 +202,48 @@
                 {
                     "id": 0,
                     "name": "Avatar, Support: Alien Weaponry, Witch Club Satan",
-                    "votes": 3
+                    "votes": 3,
+                    "percent": 8
                 }, {
                     "id": 1,
                     "name": "Beast In Black, Support: Sonata Arctica, Frozen Crown",
-                    "votes": 5
+                    "votes": 5,
+                    "percent": 14
                 }, {
                     "id": 2,
-                    "name": "dArtagnan, Support: Storm Seeker (2 Votes) Platz 8",
-                    "votes": 2
+                    "name": "dArtagnan, Support: Storm Seeker",
+                    "votes": 2,
+                    "percent": 5
                 }, {
                     "id": 3,
-                    "name": "Dominum, Support: The Night Flight Orechstra, Edge Of Paradise",
-                    "votes": 7
+                    "name": "Dominum, Support: The Night Flight Orchestra, Edge Of Paradise",
+                    "votes": 7,
+                    "percent": 19
                 }, {
                     "id": 4,
                     "name": "Feuerschwanz, Support: Miracle Of Sound",
-                    "votes": 4
+                    "votes": 4,
+                    "percent": 11
                 }, {
                     "id": 5,
-                    "name": "Gloryhammer, Support: Majestica, Arion (5 Votes) Platz 3",
-                    "votes": 5
+                    "name": "Gloryhammer, Support: Majestica, Arion",
+                    "votes": 5,
+                    "percent": 14
                 }, {
                     "id": 6,
                     "name": "Subway To Sally, Support: Storm Seeker",
-                    "votes": 2
+                    "votes": 2,
+                    "percent": 5
                 }, {
                     "id": 7,
                     "name": "Victorius, Support: Terra Atlantica, Aeon Gods",
-                    "votes": 3
+                    "votes": 3,
+                    "percent": 8
                 }, {
                     "id": 8,
-                    "name": "Warkings & Visions Of Atlantis, Support: Induction (6 Votes) Platz 2",
-                    "votes": 6
+                    "name": "Warkings & Visions Of Atlantis, Support: Induction",
+                    "votes": 6,
+                    "percent": 16
                 }
             ]
         }
