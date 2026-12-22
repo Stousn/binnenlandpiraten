@@ -148,6 +148,73 @@
 
     const buildTextList = (items) => [].concat(items || []).filter((text) => typeof text === 'string' && text.trim());
 
+    const eventYear = (event) => Number(event.datetime.slice(0, 4));
+
+    const buildVisitedEvent = (event) => {
+        const li = el('li', 'crew-event');
+        const time = document.createElement('time');
+        time.className = 'crew-event-date';
+        time.setAttribute('datetime', event.datetime);
+        time.textContent = event.dateDisplay;
+        li.appendChild(time);
+
+        if (event.id && window.bpEvents.hasDetail(event.id)) {
+            const link = el('a', 'crew-event-link', event.title);
+            link.href = `?event=${encodeURIComponent(event.id)}`;
+            link.addEventListener('click', (e) => {
+                if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                e.preventDefault();
+                window.bpEvents.open(event.id);
+            });
+            li.appendChild(link);
+        } else {
+            li.appendChild(el('span', 'crew-event-title', event.title));
+        }
+        return li;
+    };
+
+    // Besuchte Events, nach Jahr gruppiert (neueste zuerst) und standardmäßig eingeklappt
+    const fillVisitedSection = (section, member) => {
+        if (!window.bpEvents) return;
+        window.bpEvents
+            .loadVisited(member.id)
+            .then((events) => {
+                if (!events.length) return;
+                const byYear = new Map();
+                events.forEach((event) => {
+                    const year = eventYear(event);
+                    if (!byYear.has(year)) byYear.set(year, []);
+                    byYear.get(year).push(event);
+                });
+
+                const accordion = el('div', 'year-accordion');
+                Array.from(byYear.keys())
+                    .sort((a, b) => b - a)
+                    .forEach((year) => {
+                        const yearEvents = byYear.get(year).sort((a, b) => b.datetime.localeCompare(a.datetime));
+                        const details = el('details', 'year');
+                        const summary = document.createElement('summary');
+                        summary.appendChild(el('span', 'year-label', String(year)));
+                        summary.appendChild(el('span', 'year-count', yearEvents.length === 1 ? '1 Event' : `${yearEvents.length} Events`));
+                        const icon = el('span', 'year-icon');
+                        icon.setAttribute('aria-hidden', 'true');
+                        summary.appendChild(icon);
+                        details.appendChild(summary);
+
+                        const list = el('ul', 'crew-events');
+                        list.setAttribute('role', 'list');
+                        yearEvents.forEach((event) => list.appendChild(buildVisitedEvent(event)));
+                        details.appendChild(list);
+                        accordion.appendChild(details);
+                    });
+
+                section.appendChild(el('h3', null, `Besuchte Events (${events.length})`));
+                section.appendChild(accordion);
+                section.hidden = false;
+            })
+            .catch(() => {});
+    };
+
     const showCrewProfile = (member, push) => {
         if (!crewModal || !window.bpModal) return;
 
@@ -190,6 +257,11 @@
             section.appendChild(list);
             crewModalBody.appendChild(section);
         }
+
+        const visitedSection = el('section', 'crew-visited-section');
+        visitedSection.hidden = true;
+        crewModalBody.appendChild(visitedSection);
+        fillVisitedSection(visitedSection, member);
 
         if (isHttpsUrl(member.instagram)) {
             const link = el('a', 'event-details-link event-external-link', 'Auf Instagram ansehen');
@@ -712,8 +784,9 @@
         return list;
     };
 
-    // Standard-Besetzung, solange eine Detail-JSON kein eigenes `crew` festlegt
+    // Standard-Besetzung, solange ein Event in concerts.json kein eigenes `crew` festlegt
     const DEFAULT_CREW = ['vanessa', 'stefan'];
+    const getEventCrew = (event) => (Array.isArray(event.crew) ? event.crew : DEFAULT_CREW);
     // Standard-Autor, solange eine Detail-JSON kein eigenes `author` festlegt
     const DEFAULT_AUTHOR = 'stefan';
 
@@ -771,9 +844,9 @@
         return wrap;
     };
 
-    const renderFacts = (holder, detail, members) => {
+    const renderFacts = (holder, event, detail, members) => {
         holder.innerHTML = '';
-        const crew = buildCrew(Array.isArray(detail.crew) ? detail.crew : DEFAULT_CREW, members);
+        const crew = buildCrew(getEventCrew(event), members);
         if (crew) holder.appendChild(buildFact('Dabei', crew));
         const rating = buildRating(detail.rating);
         if (rating) holder.appendChild(buildFact('Bewertung', rating));
@@ -845,7 +918,7 @@
         ])
             .then(([detail, members]) => {
                 if (eventModal.dataset.eventId !== event.id) return;
-                renderFacts(factsHolder, detail, members);
+                renderFacts(factsHolder, event, detail, members);
                 const authorId = typeof detail.author === 'string' && detail.author ? detail.author : DEFAULT_AUTHOR;
                 renderReport(reportHolder, detail.report, members.find((member) => member.id === authorId));
                 renderInstagram(instagramHolder, detail.instagram);
@@ -965,11 +1038,31 @@
         window.addEventListener('popstate', syncModalWithUrl);
     }
 
-    // Für die Diashow (separater Scope)
+    const eventsPromise = fetch('concerts.json')
+        .then((response) => {
+            if (!response.ok) throw new Error(`HTTP ${response.status}`);
+            return response.json();
+        })
+        .then((data) => (Array.isArray(data.events) ? data.events : []));
+
+    // Für Diashow und Crew-Profile (separate Scopes)
     window.bpEvents = {
+        // Vergangene Events, an denen das Crewmitglied teilgenommen hat
+        loadVisited: (memberId) =>
+            eventsPromise.then((events) => {
+                const today = getStartOfToday();
+                return events.filter((event) => parseISODate(event.datetime) < today && getEventCrew(event).includes(memberId));
+            }),
+        hasDetail: (id) => detailEvents.has(id),
         open: (id) => {
             const event = detailEvents.get(id);
-            if (event) showEventDetail(event, true);
+            if (!event) return;
+            // Erst die URL setzen, damit das Schließen anderer Modals nicht per history.back() zurückspringt
+            history.pushState({ bpEvent: event.id }, '', eventUrl(event.id));
+            document.querySelectorAll('.modal:not([hidden])').forEach((modal) => {
+                if (modal !== eventModal) window.bpModal.close(modal);
+            });
+            showEventDetail(event, false);
         }
     };
 
@@ -1090,13 +1183,8 @@
         });
     };
 
-    fetch('concerts.json')
-        .then((response) => {
-            if (!response.ok) throw new Error(`HTTP ${response.status}`);
-            return response.json();
-        })
-        .then((data) => {
-            const events = Array.isArray(data.events) ? data.events : [];
+    eventsPromise
+        .then((events) => {
             const today = getStartOfToday();
             events.forEach((event) => {
                 if (event.id && parseISODate(event.datetime) < today) detailEvents.set(event.id, event);
