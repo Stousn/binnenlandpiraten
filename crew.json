@@ -59,6 +59,7 @@
             "active": true,
             "order": 3,
             "roles": ["author", "attendee"],
+            "badges": ["Dr. Slightly Alive", "Lootmagnet"],
             "decorations": ["early-adopter", "ruderbeiboot-2026", "dust-til-dawn", "metfest-2026"],
             "favoriteBands": ["Dragony", "Storm Seeker", "Dominum", "The New Roses", "Avantasia"]
         },
@@ -80,6 +81,7 @@
             "active": true,
             "order": 4,
             "roles": ["author", "attendee"],
+            "badges": ["Setlistsammler", "Hoots!"],
             "decorations": ["early-adopter", "ruderbeiboot-2026", "dust-til-dawn", "metfest-2026"],
             "favoriteBands": ["Gloryhammer", "Royal Republic", "Pierce The Veil", "Storm Seeker", "Wind Rose"]
         }
