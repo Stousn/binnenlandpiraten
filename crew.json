@@ -17,6 +17,7 @@
             "order": 1,
             "roles": ["author", "attendee"],
             "badges": ["Redaktion", "Glühmetradar"],
+            "decorations": ["gruendungsmitglied", "early-adopter", "heimathafen", "ruderbeiboot-2026", "tauchgang", "dust-til-dawn"],
             "favoriteBands": ["Dominum", "dArtagnan", "Ghost", "Seraina Telli", "Mr. Hurley und die Pulveraffen"]
         },
         {
@@ -39,6 +40,7 @@
             "order": 2,
             "roles": ["author", "attendee"],
             "badges": ["Admin"],
+            "decorations": ["gruendungsmitglied", "early-adopter", "heimathafen", "ruderbeiboot-2026", "tauchgang", "dust-til-dawn"],
             "favoriteBands": ["Ghost", "Dominum", "Feuerschwanz", "Visions Of Atlantis", "Mr. Hurley und die Pulveraffen"]
         },
         {
@@ -57,6 +59,7 @@
             "active": true,
             "order": 3,
             "roles": ["author", "attendee"],
+            "decorations": ["early-adopter", "ruderbeiboot-2026", "dust-til-dawn", "metfest-2026"],
             "favoriteBands": ["Dragony", "Storm Seeker", "Dominum", "The New Roses", "Avantasia"]
         },
         {
@@ -77,6 +80,7 @@
             "active": true,
             "order": 4,
             "roles": ["author", "attendee"],
+            "decorations": ["early-adopter", "ruderbeiboot-2026", "dust-til-dawn", "metfest-2026"],
             "favoriteBands": ["Gloryhammer", "Royal Republic", "Pierce The Veil", "Storm Seeker", "Wind Rose"]
         }
     ]
