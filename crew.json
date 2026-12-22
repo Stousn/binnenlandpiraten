@@ -16,6 +16,7 @@
             "active": true,
             "order": 1,
             "roles": ["author", "attendee"],
+            "badges": ["Redaktion", "Glühmetradar"],
             "favoriteBands": ["Dominum", "dArtagnan", "Ghost", "Seraina Telli", "Mr. Hurley und die Pulveraffen"]
         },
         {
@@ -37,6 +38,7 @@
             "active": true,
             "order": 2,
             "roles": ["author", "attendee"],
+            "badges": ["Admin"],
             "favoriteBands": ["Ghost", "Dominum", "Feuerschwanz", "Visions Of Atlantis", "Mr. Hurley und die Pulveraffen"]
         },
         {

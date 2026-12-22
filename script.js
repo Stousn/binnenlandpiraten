@@ -81,6 +81,17 @@
         crewModalBody.innerHTML = '';
         crewModalBody.appendChild(buildProfile(member));
 
+        const badges = buildTextList(member.badges);
+        if (badges.length) {
+            const section = el('section', 'crew-badges-section');
+            section.appendChild(el('h3', null, 'Rollen'));
+            const list = el('ul', 'crew-bands crew-badges');
+            list.setAttribute('role', 'list');
+            badges.forEach((badge) => list.appendChild(el('li', 'crew-band crew-badge', badge)));
+            section.appendChild(list);
+            crewModalBody.appendChild(section);
+        }
+
         const bio = buildTextList(member.bio);
         if (bio.length) {
             const section = el('section', 'crew-bio');

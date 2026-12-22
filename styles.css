@@ -1603,6 +1603,10 @@ a:focus-visible {
     font-weight: 600;
 }
 
+.crew-badge {
+    border-color: var(--accent);
+}
+
 /* Ungültiger Event-Link */
 .notfound {
     display: flex;
