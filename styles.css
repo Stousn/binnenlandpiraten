@@ -727,8 +727,14 @@ a:focus-visible {
     padding: 0;
     margin: 0 0 2rem;
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    grid-template-columns: 1fr;
     gap: 1.25rem;
+}
+
+@media (min-width: 40rem) {
+    .insta-tiles {
+        grid-template-columns: repeat(2, 1fr);
+    }
 }
 
 .insta-tile {
@@ -807,6 +813,7 @@ a:focus-visible {
     font-size: 1.05rem;
     font-weight: 600;
     color: var(--text);
+    overflow-wrap: anywhere;
 }
 
 .insta-tile-name {
