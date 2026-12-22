@@ -1607,6 +1607,53 @@ a:focus-visible {
     border-color: var(--accent);
 }
 
+.crew-decorations-section,
+.crew-badges-section {
+    margin-bottom: 1.25rem;
+}
+
+.crew-decoration {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0;
+    padding: 0.2rem 0.75rem;
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    border-radius: var(--radius-sm);
+    font: inherit;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    background: var(--bg-elev);
+    color: var(--text);
+}
+
+button.crew-decoration {
+    cursor: pointer;
+    transition:
+        transform var(--transition),
+        filter var(--transition);
+}
+
+button.crew-decoration:hover,
+button.crew-decoration:focus-visible {
+    transform: translateY(-1px);
+    filter: brightness(1.15);
+}
+
+.crew-decoration-description {
+    margin: 1rem 0 0;
+    color: var(--text);
+}
+
+.crew-decoration-holders {
+    margin: 0;
+    padding-left: 1.25rem;
+}
+
+.modal-dialog-small {
+    max-width: 28rem;
+}
+
 /* Ungültiger Event-Link */
 .notfound {
     display: flex;

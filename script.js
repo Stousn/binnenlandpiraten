@@ -48,6 +48,81 @@
     const crewModal = document.getElementById('modal-crew');
     const crewModalTitle = document.getElementById('modal-crew-title');
     const crewModalBody = document.getElementById('modal-crew-body');
+    const decorationModal = document.getElementById('modal-decoration');
+    const decorationModalTitle = document.getElementById('modal-decoration-title');
+    const decorationModalBody = document.getElementById('modal-decoration-body');
+
+    let decorationsPromise = null;
+
+    const loadDecorations = () => {
+        if (!decorationsPromise) {
+            decorationsPromise = fetch('decorations.json')
+                .then((response) => {
+                    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+                    return response.json();
+                })
+                .then((data) => (Array.isArray(data.decorations) ? data.decorations.filter((entry) => entry && entry.id && entry.title) : []));
+        }
+        return decorationsPromise;
+    };
+
+    const isHexColor = (value) => typeof value === 'string' && /^#[0-9a-f]{3,8}$/i.test(value);
+
+    const buildDecorationBadge = (decoration, tag) => {
+        const badge = el(tag, 'crew-decoration');
+        if (isHexColor(decoration.colorBg)) badge.style.backgroundColor = decoration.colorBg;
+        if (isHexColor(decoration.colorText)) badge.style.color = decoration.colorText;
+        if (decoration.icon) {
+            const icon = el('span', 'crew-decoration-icon', decoration.icon);
+            icon.setAttribute('aria-hidden', 'true');
+            badge.appendChild(icon);
+        }
+        badge.appendChild(el('span', null, decoration.title));
+        return badge;
+    };
+
+    const showDecorationDetail = (decoration, members, trigger) => {
+        if (!decorationModal || !window.bpModal) return;
+        decorationModalTitle.textContent = decoration.title;
+        decorationModalBody.innerHTML = '';
+        decorationModalBody.appendChild(buildDecorationBadge(decoration, 'p'));
+        if (decoration.description) decorationModalBody.appendChild(el('p', 'crew-decoration-description', decoration.description));
+
+        const holders = members.filter((member) => [].concat(member.decorations || []).includes(decoration.id));
+        if (holders.length) {
+            decorationModalBody.appendChild(el('h3', null, 'Verliehen an'));
+            const list = el('ul', 'crew-decoration-holders');
+            holders.forEach((member) => list.appendChild(el('li', null, member.handle ? `${member.name} (${member.handle})` : member.name || member.id)));
+            decorationModalBody.appendChild(list);
+        }
+        window.bpModal.open(decorationModal);
+        if (trigger) trigger.blur();
+    };
+
+    const fillDecorationSection = (section, member) => {
+        const ids = buildTextList(member.decorations);
+        if (!ids.length) return;
+        Promise.all([loadDecorations(), loadMembers()])
+            .then(([decorations, members]) => {
+                const owned = ids.map((id) => decorations.find((entry) => entry.id === id)).filter(Boolean);
+                if (!owned.length) return;
+                const list = el('ul', 'crew-bands crew-decorations');
+                list.setAttribute('role', 'list');
+                owned.forEach((decoration) => {
+                    const item = el('li');
+                    const button = buildDecorationBadge(decoration, 'button');
+                    button.type = 'button';
+                    button.setAttribute('aria-haspopup', 'dialog');
+                    button.addEventListener('click', () => showDecorationDetail(decoration, members, button));
+                    item.appendChild(button);
+                    list.appendChild(item);
+                });
+                section.appendChild(el('h3', null, 'Decoration'));
+                section.appendChild(list);
+                section.hidden = false;
+            })
+            .catch(() => {});
+    };
 
     const buildProfile = (member) => {
         const wrap = el('div', 'crew-profile');
@@ -91,6 +166,11 @@
             section.appendChild(list);
             crewModalBody.appendChild(section);
         }
+
+        const decorationSection = el('section', 'crew-decorations-section');
+        decorationSection.hidden = true;
+        crewModalBody.appendChild(decorationSection);
+        fillDecorationSection(decorationSection, member);
 
         const bio = buildTextList(member.bio);
         if (bio.length) {
@@ -161,6 +241,9 @@
             } else {
                 history.replaceState(null, '', window.location.pathname + window.location.hash);
             }
+        });
+        crewModal.addEventListener('modal:close', () => {
+            if (decorationModal && window.bpModal) window.bpModal.close(decorationModal);
         });
         window.addEventListener('popstate', syncCrewModal);
     }
@@ -305,14 +388,19 @@
        ------------------------------------------------------------------ */
     const FOCUSABLE_SELECTOR = ['a[href]', 'button:not([disabled])', 'textarea:not([disabled])', 'input:not([disabled])', 'select:not([disabled])', '[tabindex]:not([tabindex="-1"])'].join(',');
 
-    let lastFocusedElement = null;
+    // Gestapelte Modals (z. B. Decoration-Details über dem Crew-Profil)
+    const modalStack = [];
+    const returnFocus = new WeakMap();
     let activeModal = null;
 
     const getFocusable = (container) => Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter((el) => !el.hasAttribute('disabled') && el.offsetParent !== null);
 
     const openModal = (modal) => {
         if (!modal) return;
-        lastFocusedElement = document.activeElement;
+        returnFocus.set(modal, document.activeElement);
+        const index = modalStack.indexOf(modal);
+        if (index !== -1) modalStack.splice(index, 1);
+        modalStack.push(modal);
         activeModal = modal;
 
         modal.hidden = false;
@@ -332,8 +420,11 @@
         if (!modal || modal.hidden) return;
         modal.hidden = true;
         modal.setAttribute('aria-hidden', 'true');
-        document.body.classList.remove('modal-open');
-        activeModal = null;
+        const index = modalStack.indexOf(modal);
+        if (index !== -1) modalStack.splice(index, 1);
+        activeModal = modalStack[modalStack.length - 1] || null;
+        if (!activeModal) document.body.classList.remove('modal-open');
+        const lastFocusedElement = returnFocus.get(modal);
         if (lastFocusedElement && typeof lastFocusedElement.focus === 'function') {
             lastFocusedElement.focus();
         }

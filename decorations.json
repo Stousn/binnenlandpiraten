@@ -1,0 +1,60 @@
+{
+    "decorations": [
+        {
+            "id": "gruendungsmitglied",
+            "title": "Gründungsmitglied",
+            "colorBg": "#b45309",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Für die Gründungsmitglieder der Binnenland-Piraten. Sie waren von der ersten Stunde an dabei und haben das Schiff im Juli 2026 überhaupt erst vom Stapel gelassen."
+        },
+        {
+            "id": "early-adopter",
+            "title": "Early Adopter",
+            "colorBg": "#0e7490",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Für alle Crewmitglieder, die 2026 - und somitim ersten Jahr der Binnenland-Piraten - an Bord gegangen sind. Danke für eure Unterstützung und dass ihr die Binnenland-Piraten zu dem macht, was sie ausmacht."
+        },
+        {
+            "id": "heimathafen",
+            "title": "Heimathafen",
+            "colorBg": "#166534",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Für alle, die das Area 53 Festival oder ein anderes Event in Leoben besucht haben. Hier liegt unser Heimathafen, auch wenn Leoben bekanntlich kein Meer sondern nur die Mur hat."
+        },
+        {
+            "id": "ruderbeiboot-2026",
+            "title": "Ruderbeiboot 2026",
+            "colorBg": "#1d4ed8",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Für das persönliche Beiboot-Ruderpit zu 'Westwind' beim dArtagnan-Konzert am 05.12.2026 im Gasometer. Ausgezeichnet werden alle, die im Beiboot mitgerudert haben und den Abend damit unvergesslich gemacht haben."
+        },
+        {
+            "id": "tauchgang",
+            "title": "Tauchgang",
+            "colorBg": "#0f766e",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Battle Beast ist kurzfristig als letztes Headliner des Area 53 2025 für Saxon eingesprungen. Mit dem Schlagzeug von Visions Of Atlantis haben sie ihre spontane Show gestartet und dann kam das unvorhergesagte: Ein Gewitter mit Windböhen und Starkregen. In kurzer Zeit sind 13 Liter pro Quadratmeter gefallen, aber es war der letzte Act des Festivals. Fuck it. Komplett durchnässt und mit einer Kutte die inzwischen ein vielfaches wog und mehrere Tage zum Trocknen brauchte, sahen wir zu wie von Song zu Song weniger Technik funktionierte. Aber Battle Beast mit Mother Beast Noora Louhimo gaben nicht auf und spielten ohne Pyro und mit immer weniger Instrumenten weiter. Zum Schluss gab es noch einen Song, quasi als Acoustic-Version gespielt, als krönenden Abschluss, obwohl wir später erfuhren, dass sie sich während des Sets auch noch am Arm verletzt hatte. Legendär."
+        },
+        {
+            "id": "dust-til-dawn",
+            "title": "Dust 'til dawn",
+            "colorBg": "#a16207",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Für die Staublunge am Donauinselfest 2026. Wer dort bis zum Schluss im Staub ausgeharrt hat, bekommt diese Auszeichnung."
+        },
+        {
+            "id": "metfest-2026",
+            "title": "Metfest 2026",
+            "colorBg": "#54a107",
+            "colorText": "#ffffff",
+            "icon": null,
+            "description": "Eine Delegation von frisch gebackenen Binnenland-Piraten hat das Metfest 2026 besucht und sich dort tapfer mit der DB geschlagen. Das ist eine Auszeichnung wert."
+        }
+    ]
+}
