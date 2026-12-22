@@ -19,6 +19,7 @@
     --radius: 12px;
     --radius-sm: 6px;
     --header-height: 4rem;
+    --banner-height: 0px;
     --container-max: 72rem;
     --transition: 200ms ease;
 
@@ -35,7 +36,7 @@
 
 html {
     scroll-behavior: smooth;
-    scroll-padding-top: calc(var(--header-height) + 1rem);
+    scroll-padding-top: calc(var(--header-height) + var(--banner-height) + 1rem);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -149,7 +150,7 @@ a:focus-visible {
    ========================================================================== */
 .site-header {
     position: fixed;
-    top: 0;
+    top: var(--banner-height);
     left: 0;
     right: 0;
     height: var(--header-height);
@@ -267,7 +268,7 @@ a:focus-visible {
 /* Hero
    ========================================================================== */
 .hero {
-    padding: calc(var(--header-height) + 4rem) 1.25rem 4rem;
+    padding: calc(var(--header-height) + var(--banner-height) + 4rem) 1.25rem 4rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -2496,6 +2497,55 @@ body.modal-open {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* Banner
+   ========================================================================== */
+.site-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 101;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    padding: 0.5rem 3rem 0.5rem 1rem;
+    background: var(--primary);
+    color: var(--bg);
+    font-weight: 600;
+    text-align: center;
+}
+
+.site-banner-text {
+    margin: 0;
+    color: inherit;
+}
+
+.site-banner-close {
+    position: absolute;
+    top: 50%;
+    right: 0.75rem;
+    transform: translateY(-50%);
+    width: 2rem;
+    height: 2rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: inherit;
+    font-size: 1.5rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.site-banner-close:hover,
+.site-banner-close:focus-visible {
+    background: var(--bg);
+    color: var(--primary);
 }
 
 /* Responsive Navigation
