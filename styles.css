@@ -1518,6 +1518,10 @@ a:focus-visible {
     font-style: italic;
 }
 
+.event-report .event-photo-credit {
+    margin-top: 0.25rem;
+}
+
 .event-author-link {
     color: var(--primary);
     font-style: italic;

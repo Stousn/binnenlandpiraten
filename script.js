@@ -853,19 +853,25 @@
     };
 
     // `report` darf ein String oder eine Liste von Absätzen sein
-    const renderReport = (holder, report, author) => {
+    const buildByline = (prefix, member, className) => {
+        const byline = el('p', className, prefix);
+        const link = buildCrewLink(member, 'event-author-link');
+        link.textContent = [member.rank, member.name].filter(Boolean).join(' ');
+        byline.appendChild(link);
+        return byline;
+    };
+
+    // Foto-Credits nur, wenn der Fotograf nicht ohnehin der Autor ist
+    const renderReport = (holder, report, author, photographer) => {
         holder.innerHTML = '';
         const paragraphs = [].concat(report || []).filter((text) => typeof text === 'string' && text.trim());
         if (!paragraphs.length) return;
         const section = el('section', 'event-report');
         section.appendChild(el('h3', null, 'Bericht'));
         paragraphs.forEach((text) => section.appendChild(el('p', null, text)));
-        if (author) {
-            const byline = el('p', 'event-author', 'Bericht von ');
-            const link = buildCrewLink(author, 'event-author-link');
-            link.textContent = [author.rank, author.name].filter(Boolean).join(' ');
-            byline.appendChild(link);
-            section.appendChild(byline);
+        if (author) section.appendChild(buildByline('Bericht von ', author, 'event-author'));
+        if (photographer && (!author || photographer.id !== author.id)) {
+            section.appendChild(buildByline('Fotos von ', photographer, 'event-author event-photo-credit'));
         }
         holder.appendChild(section);
     };
@@ -920,7 +926,10 @@
                 if (eventModal.dataset.eventId !== event.id) return;
                 renderFacts(factsHolder, event, detail, members);
                 const authorId = typeof detail.author === 'string' && detail.author ? detail.author : DEFAULT_AUTHOR;
-                renderReport(reportHolder, detail.report, members.find((member) => member.id === authorId));
+                const photographer = typeof detail.photoCredits === 'string' && detail.photoCredits
+                    ? members.find((member) => member.id === detail.photoCredits)
+                    : null;
+                renderReport(reportHolder, detail.report, members.find((member) => member.id === authorId), photographer);
                 renderInstagram(instagramHolder, detail.instagram);
                 photosHolder.innerHTML = '';
                 const photos = Array.isArray(detail.photos) ? detail.photos : [];
