@@ -1,6 +1,6 @@
 // Banner mit wichtigen Infos (Feiertagsgrüße, Abwesenheit, Hinweise für Leser und Crew)
 // true = Banner anzeigen, false = Banner ausblenden
-const BANNER_ENABLED = true;
+const BANNER_ENABLED = false;
 
 // Text des Banners (reiner Text, kein HTML)
 const BANNER_TEXT = 'Frohe Weihnachten wünscht die Crew der Binnenland-Piraten! 🎄';
